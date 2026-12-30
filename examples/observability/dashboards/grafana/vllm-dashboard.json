@@ -824,7 +824,7 @@
         {
           "disableTextWrap": false,
           "editorMode": "code",
-          "expr": "rate(vllm:prefix_cache_hits_total[$__rate_interval]) / rate(vllm:prefix_cache_queries_total[$__rate_interval])",
+          "expr": "rate(vllm:prefix_cache_hits_total[$__rate_interval]) / (rate(vllm:prefix_cache_queries_total[$__rate_interval]) > 0)",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
           "legendFormat": "{{instance}} (interval)",
@@ -835,7 +835,7 @@
         {
           "disableTextWrap": false,
           "editorMode": "code",
-          "expr": "vllm:prefix_cache_hits_total / vllm:prefix_cache_queries_total",
+          "expr": "vllm:prefix_cache_hits_total / (vllm:prefix_cache_queries_total > 0)",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
           "legendFormat": "{{instance}} (cumulative)",
